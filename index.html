@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Food Brand | Premium Organic Groceries & Subscriptions</title>
+    <meta name="description" content="Nourishing foods grown and crafted with care. Discover Organic Food Brand's selection of fresh produce, pantry staples, and seasonal subscriptions.">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo" aria-label="Organic Food Brand home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17 8C15 8 11.5 9.5 9 12C6.5 14.5 5 18 5 18S8.5 16.5 11 14C13.5 11.5 15 8 17 8M17 8C18.5 8 20.5 7.5 21 6C19.5 6.5 18 8 17 8M9.5 6.5C10.5 5.5 12 5 13 4.5C11.5 4.5 10 5.5 9 6.5M6 9.5C6.5 10.5 7 12 7.5 13C7.5 11.5 6.5 10 6 9.5M12 18V21M12 21H11M12 21H13M12 18H9M12 18H15"/>
+                </svg>
+                <span>Organic Food Brand</span>
+            </a>
+            
+            <nav aria-label="Main navigation">
+                <ul class="nav-menu">
+                    <li><a href="#about" class="nav-link">Our Story</a></li>
+                    <li><a href="#products" class="nav-link">Shop Range</a></li>
+                    <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
+                    <li><a href="#subscriptions" class="nav-link">Subscriptions</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#team" class="nav-link">Our Team</a></li>
+                    <li><a href="#journal" class="nav-link">Journal</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-icon-btn" id="cartIconBtn" aria-label="Open shopping cart">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-badge" aria-live="polite">0</span>
+                </button>
+                <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+        <div class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+            <div class="cart-header">
+                <h2 id="cartDrawerTitle">Your Selection</h2>
+                <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close shopping cart">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart-items-list">
+                <!-- Cart items rendered dynamically via JavaScript -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span class="cart-summary-total">$0.00</span>
+                </div>
+                <button class="btn btn-terracotta" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="assets/hero.png" alt="Editorial organic food flat lay backdrop" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tagline">Soil to Table</span>
+                <h1 class="hero-title">Grown with intention. Crafted with care.</h1>
+                <p class="hero-desc">Experience local organic ingredients, thoughtful direct-farm sourcing, and pure everyday nourishment for your kitchen.</p>
+                <div class="hero-ctas">
+                    <a href="#products" class="btn btn-primary">Shop the Range</a>
+                    <a href="#about" class="btn btn-secondary">Discover Our Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrapper">
+                    <img src="assets/about.png" alt="Close up of hands holding rich soil and green sprout" class="about-img">
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">Farmed Honestly</span>
+                    <h2 class="about-title">Nurturing communities through clean soil</h2>
+                    <p class="about-story">At Organic Food Brand, we believe that real nourishment begins deep within the earth. Our journey began with a simple commitment to soil wellness, sustainable crop rotations, and transparent food systems. By working hand-in-hand with heritage farmers who honor the cycle of the seasons, we deliver wholesome staples straight to your table.</p>
+                    <p class="about-story">We skip artificial processing and synthetic fertilizers, focusing instead on traditional cultivation values. The result is pure, nutrient-dense food that supports your family and respects our shared planet.</p>
+                    
+                    <div class="about-values-list">
+                        <div class="about-val-item">
+                            <div class="about-val-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="about-val-title">True Transparency</h3>
+                                <p class="about-val-desc">Every box traces directly back to the field it grew in.</p>
+                            </div>
+                        </div>
+                        <div class="about-val-item">
+                            <div class="about-val-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="about-val-title">Ecological Focus</h3>
+                                <p class="about-val-desc">We strictly utilize regenerative organic methods.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section section-alt products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Explore Harvest</span>
+                <h2 class="section-title">The Pantry & Produce Collection</h2>
+                <p class="section-desc">Carefully gathered seasonal items, daily kitchen staples, and curated boxes packed with nutrition.</p>
+            </div>
+
+            <!-- Product Category Tabs -->
+            <div class="products-filter">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="pantry">Pantry Essentials</button>
+                <button class="filter-btn" data-filter="boxes">Produce Boxes</button>
+                <button class="filter-btn" data-filter="seasonal">Seasonal Editions</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="products-grid">
+                
+                <!-- 1. Pantry Essentials -->
+                <article class="product-card" data-category="pantry">
+                    <div class="product-card-img-wrapper">
+                        <img src="assets/pantry_essentials.png" alt="Glass pantry jars filled with organic grains" class="product-card-img">
+                        <span class="product-badge">Staple</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-meta">
+                            <h3 class="product-card-title">Pantry Essentials</h3>
+                            <span class="product-card-price">$24.50</span>
+                        </div>
+                        <p class="product-card-desc">Stone-pressed grain selection, cold-extracted olive oil, and raw honey for clean daily cooking.</p>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary" data-action="add-to-cart" data-id="pantry-essentials" data-name="Pantry Essentials" data-price="24.50" data-image="assets/pantry_essentials.png">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Fresh Produce Boxes -->
+                <article class="product-card" data-category="boxes">
+                    <div class="product-card-img-wrapper">
+                        <img src="assets/fresh_produce.png" alt="A wooden crate overflowing with green leafy vegetables" class="product-card-img">
+                        <span class="product-badge">Popular</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-meta">
+                            <h3 class="product-card-title">Fresh Produce Box</h3>
+                            <span class="product-card-price">$38.00</span>
+                        </div>
+                        <p class="product-card-desc">Crisp, soil-grown greens, field-ripe tomatoes, and root vegetables harvested on order morning.</p>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary" data-action="add-to-cart" data-id="fresh-produce-box" data-name="Fresh Produce Box" data-price="38.00" data-image="assets/fresh_produce.png">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Breakfast Staples -->
+                <article class="product-card" data-category="pantry">
+                    <div class="product-card-img-wrapper">
+                        <img src="assets/breakfast_staples.png" alt="Bowl of oatmeal with fresh blueberries and milk" class="product-card-img">
+                        <span class="product-badge">Daily</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-meta">
+                            <h3 class="product-card-title">Breakfast Staples</h3>
+                            <span class="product-card-price">$18.90</span>
+                        </div>
+                        <p class="product-card-desc">Rolled heirloom oats, raw seeds, fresh blueberries, and rustic sourdough bread loaves.</p>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary" data-action="add-to-cart" data-id="breakfast-staples" data-name="Breakfast Staples" data-price="18.90" data-image="assets/breakfast_staples.png">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Snacks -->
+                <article class="product-card" data-category="pantry">
+                    <div class="product-card-img-wrapper">
+                        <img src="assets/snacks.png" alt="Ceramic bowls containing organic dried nuts and seeds" class="product-card-img">
+                        <span class="product-badge">Clean Energy</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-meta">
+                            <h3 class="product-card-title">Organic Snacks</h3>
+                            <span class="product-card-price">$14.00</span>
+                        </div>
+                        <p class="product-card-desc">A mix of sun-dried stone fruits, unsalted local nuts, and premium seed-infused crackers.</p>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary" data-action="add-to-cart" data-id="organic-snacks" data-name="Organic Snacks" data-price="14.00" data-image="assets/snacks.png">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Pantry Bundles -->
+                <article class="product-card" data-category="pantry">
+                    <div class="product-card-img-wrapper">
+                        <img src="assets/pantry_bundle.png" alt="Curated grains and oil inside a cotton canvas tote" class="product-card-img">
+                        <span class="product-badge">Value Set</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-meta">
+                            <h3 class="product-card-title">Pantry Bundle</h3>
+                            <span class="product-card-price">$55.00</span>
+                        </div>
+                        <p class="product-card-desc">A complete curated kit of cold-pressed oils, grains, mountain herbs, and a reusable tote.</p>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary" data-action="add-to-cart" data-id="pantry-bundle" data-name="Pantry Bundle" data-price="55.00" data-image="assets/pantry_bundle.png">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Seasonal Editions -->
+                <article class="product-card" data-category="seasonal">
+                    <div class="product-card-img-wrapper">
+                        <img src="assets/seasonal_edition.png" alt="Autumn harvest squash and root vegetables" class="product-card-img">
+                        <span class="product-badge seasonal">Seasonal</span>
+                    </div>
+                    <div class="product-card-body">
+                        <div class="product-card-meta">
+                            <h3 class="product-card-title">Seasonal Box</h3>
+                            <span class="product-card-price">$45.00</span>
+                        </div>
+                        <p class="product-card-desc">Vibrant squashes, sweet heirloom apples, fresh rosemary sprigs, and autumn root crops.</p>
+                        <div class="product-card-actions">
+                            <button class="btn btn-primary" data-action="add-to-cart" data-id="seasonal-box-product" data-name="Seasonal Box" data-price="45.00" data-image="assets/seasonal_edition.png">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredient Philosophy -->
+    <section class="section philosophy" id="philosophy">
+        <div class="container">
+            <div class="philosophy-grid">
+                <div class="philosophy-left">
+                    <div>
+                        <span class="section-tag">Our Roots</span>
+                        <h2 class="section-title" style="margin-top: 1rem;">Nourishment begins in the soil</h2>
+                    </div>
+                    
+                    <div class="philosophy-list">
+                        
+                        <!-- 1. Organic sourcing -->
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="philosophy-item-title">Organic Sourcing</h3>
+                                <p class="philosophy-item-desc">We partner exclusively with verified fields that prohibit chemical sprays and synthetic fertilizers.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Small-batch production -->
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon">
+                                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="philosophy-item-title">Small-Batch Production</h3>
+                                <p class="philosophy-item-desc">Pantry staples are milled and bottled in limited volumes to maintain maximum enzyme levels and flavor.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Seasonal ingredients -->
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 3v10.25c1.25-.43 2.51-.18 3.5.75l5.25-5.25-1.41-1.41-4.5 4.5V3h-2.84z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="philosophy-item-title">Seasonal Ingredients</h3>
+                                <p class="philosophy-item-desc">We follow natural harvest cycles. Food is picked at its nutritional peak rather than forced early.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Clean recipes -->
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="philosophy-item-title">Clean Recipes</h3>
+                                <p class="philosophy-item-desc">Free from hydrogenated oils, refined sugars, artificial coloring, and texturizers. Just simple ingredients.</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Sustainable packaging -->
+                        <div class="philosophy-item">
+                            <div class="philosophy-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="philosophy-item-title">Sustainable Packaging</h3>
+                                <p class="philosophy-item-desc">We use recyclable glass jars, compostable paper bags, and reusable organic cotton boxes. Zero plastics.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="philosophy-right">
+                    <img src="assets/philosophy.png" alt="Hands harvesting fresh chamomile in a bright sunny field" class="philosophy-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="section why-choose" id="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Made Differently</span>
+                <h2 class="section-title">Why choose Organic Food Brand?</h2>
+                <p class="section-desc">We go beyond industry defaults to build an honest relationship between our fields and your kitchen table.</p>
+            </div>
+
+            <div class="why-grid">
+                <!-- 1. Quality ingredients -->
+                <div class="why-card">
+                    <div class="why-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3 class="why-card-title">Quality Ingredients</h3>
+                    <p class="why-card-desc">Grown in compost-enriched soil to maximize natural flavor and micro-nutrients.</p>
+                </div>
+
+                <!-- 2. Transparent sourcing -->
+                <div class="why-card">
+                    <div class="why-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    </div>
+                    <h3 class="why-card-title">Transparent Sourcing</h3>
+                    <p class="why-card-desc">No hidden intermediaries. We contract directly with small independent growers.</p>
+                </div>
+
+                <!-- 3. Thoughtful packaging -->
+                <div class="why-card">
+                    <div class="why-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                    </div>
+                    <h3 class="why-card-title">Thoughtful Packaging</h3>
+                    <p class="why-card-desc">100% plastic-free, recyclable, or home-compostable food containment solutions.</p>
+                </div>
+
+                <!-- 4. Delicious simplicity -->
+                <div class="why-card">
+                    <div class="why-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2v1.5C17.3 6.1 20 8.7 20 12c0 3.3-2.7 5.9-6 6.5V20c0 1.1-.9 2-2 2s-2-.9-2-2v-1.5c-3.3-.6-6-3.2-6-6.5 0-3.3 2.7-5.9 6-6.5V4c0-1.1.9-2 2-2z"/></svg>
+                    </div>
+                    <h3 class="why-card-title">Delicious Simplicity</h3>
+                    <p class="why-card-desc">Unprocessed, clean foods that let natural heirloom flavors stand out.</p>
+                </div>
+
+                <!-- 5. Sustainable values -->
+                <div class="why-card">
+                    <div class="why-card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                    </div>
+                    <h3 class="why-card-title">Sustainable Values</h3>
+                    <p class="why-card-desc">We return a portion of our earnings to local soil restoration programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pure Convenience</span>
+                <h2 class="section-title">How it works</h2>
+                <p class="section-desc">Get fresh, field-grown food from local farms to your cooking area in four straightforward steps.</p>
+            </div>
+
+            <div class="how-grid">
+                <!-- Step 1 -->
+                <div class="how-step">
+                    <div class="how-badge">I</div>
+                    <h3 class="how-step-title">Choose your products</h3>
+                    <p class="how-step-desc">Select from our fresh organic box varieties or individual dry pantry goods.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="how-step">
+                    <div class="how-badge">II</div>
+                    <h3 class="how-step-title">Place your order</h3>
+                    <p class="how-step-desc">Customize your delivery frequency or complete a one-time purchase securely.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="how-step">
+                    <div class="how-badge">III</div>
+                    <h3 class="how-step-title">Receive fresh delivery</h3>
+                    <p class="how-step-desc">Our team brings your temperature-controlled items directly to your doorstep.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="how-step">
+                    <div class="how-badge">IV</div>
+                    <h3 class="how-step-title">Enjoy and restock</h3>
+                    <p class="how-step-desc">Cook with nutritious, honest ingredients, and easily update your plan anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscriptions Section -->
+    <section class="section subscriptions" id="subscriptions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nourishing Routines</span>
+                <h2 class="section-title">Weekly Harvest Subscriptions</h2>
+                <p class="section-desc">Ensure a steady flow of organic nutrients for your family. Pause, modify, or cancel your plan easily.</p>
+            </div>
+
+            <div class="subs-grid">
+                <!-- Subscription 1 -->
+                <div class="sub-card">
+                    <div class="sub-card-header">
+                        <h3 class="sub-name">Weekly Essentials</h3>
+                        <div class="sub-price">$35.00<span>/ week</span></div>
+                        <p class="sub-desc">Ideal for individuals or couples starting their clean food habits.</p>
+                    </div>
+                    <ul class="sub-features">
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Includes 8 seasonal vegetable types</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Fresh farm harvest dispatch</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Fully compostable paper boxes</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Flexible delivery schedule</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-secondary" data-action="add-to-cart" data-id="sub-weekly-essentials" data-name="Weekly Essentials Subscription" data-price="35.00" data-image="assets/fresh_produce.png" data-type="subscription">Subscribe Now</button>
+                </div>
+
+                <!-- Subscription 2 -->
+                <div class="sub-card popular">
+                    <span class="sub-popular-tag">Most Selected</span>
+                    <div class="sub-card-header">
+                        <h3 class="sub-name">Family Box</h3>
+                        <div class="sub-price">$62.00<span>/ week</span></div>
+                        <p class="sub-desc">Our most popular size, providing comprehensive nutrition for active homes.</p>
+                    </div>
+                    <ul class="sub-features">
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Includes 14 vegetable & fruit types</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Free home doorstep delivery</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Comes with kitchen recipe booklets</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Swap out unwanted items online</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Double organic sourcing priority</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary" data-action="add-to-cart" data-id="sub-family-box" data-name="Family Box Subscription" data-price="62.00" data-image="assets/fresh_produce.png" data-type="subscription">Subscribe Now</button>
+                </div>
+
+                <!-- Subscription 3 -->
+                <div class="sub-card">
+                    <div class="sub-card-header">
+                        <h3 class="sub-name">Seasonal Box</h3>
+                        <div class="sub-price">$48.00<span>/ week</span></div>
+                        <p class="sub-desc">A curated selection of unique heirloom grains, fruits, and greens.</p>
+                    </div>
+                    <ul class="sub-features">
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Includes rare seasonal crop variants</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Includes small-batch pantry surprises</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Direct-from-field priority dispatch</span>
+                        </li>
+                        <li class="sub-feature-item">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <span>Pause or adjust deliveries easily</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-secondary" data-action="add-to-cart" data-id="sub-seasonal-box" data-name="Seasonal Box Subscription" data-price="48.00" data-image="assets/seasonal_edition.png" data-type="subscription">Subscribe Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="testimonial-carousel">
+                <div class="testimonial-track-container">
+                    <div class="testimonial-track">
+                        <!-- Testimonial slides rendered dynamically in script.js -->
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <button class="carousel-nav-btn prev" aria-label="Previous testimonial">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </button>
+                <button class="carousel-nav-btn next" aria-label="Next testimonial">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                    </svg>
+                </button>
+                <div class="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="section faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Clear Answers</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Learn more about our transparent farm networks, organic certifications, and convenient deliveries.</p>
+            </div>
+
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span class="faq-question">Where do you source ingredients?</span>
+                        <span class="faq-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content-wrapper">
+                        <div class="faq-content">
+                            <p>We source everything directly from local, independent organic farms. By maintaining close partnerships with these select family fields, we guarantee that all food is cultivated in rich, healthy soil under strict organic practices, bypassing traditional shipping warehouses entirely.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span class="faq-question">Do you offer subscriptions?</span>
+                        <span class="faq-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content-wrapper">
+                        <div class="faq-content">
+                            <p>Yes, we offer flexible weekly and bi-weekly subscriptions for our produce boxes. Subscriptions can be paused, modified, or canceled at any time with no extra fees through your customer dashboard, ensuring a convenient flow of fresh organic produce.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span class="faq-question">Are your products certified organic?</span>
+                        <span class="faq-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content-wrapper">
+                        <div class="faq-content">
+                            <p>Yes, all fresh vegetables, fruits, and grains are sourced from farms holding organic certifications. We inspect farming conditions regularly to ensure fields follow strict environmental and soil-management guidelines, keeping our food free from artificial chemicals.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span class="faq-question">Do you ship?</span>
+                        <span class="faq-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content-wrapper">
+                        <div class="faq-content">
+                            <p>We provide home doorstep delivery within our regional service area. By managing our own temperature-controlled local vehicles, we ensure that fresh greens and perishables remain crisp, arriving in optimal condition without carbon-heavy express couriers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span class="faq-question">Are the products suitable for families?</span>
+                        <span class="faq-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content-wrapper">
+                        <div class="faq-content">
+                            <p>Absolutely. Our products provide nutrient-dense, chemical-free food options for families. Our popular Family Box is designed specifically to cover the weekly vegetable and fruit needs of active households, supporting clean eating patterns at home.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <button class="faq-trigger" aria-expanded="false">
+                        <span class="faq-question">How do I store fresh items?</span>
+                        <span class="faq-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-content-wrapper">
+                        <div class="faq-content">
+                            <p>We recommend transferring greens to reusable glass containers or damp cloth bags and placing them in your refrigerator crisper drawer. Dry grains and pantry staples should be kept in airtight glass jars away from direct heat and sunlight to maintain maximum freshness.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section team" id="team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Care</span>
+                <h2 class="section-title">The Harvest Team</h2>
+                <p class="section-desc">Meet the individuals who coordinate directly with organic fields to gather and deliver clean food.</p>
+            </div>
+
+            <div class="team-grid">
+                <!-- Founder -->
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="assets/founder.png" alt="Founder of Organic Food Brand portrait" class="team-img">
+                    </div>
+                    <h3 class="team-name">Founder</h3>
+                    <div class="team-role">Vision & Farm Sourcing</div>
+                    <p class="team-bio">Dedicated to recovering agricultural heritage, working with regional farmers to restore soil nutrients and crop transparency.</p>
+                </div>
+
+                <!-- Product Lead -->
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="assets/product_lead.png" alt="Product Development Lead portrait" class="team-img">
+                    </div>
+                    <h3 class="team-name">Product Lead</h3>
+                    <div class="team-role">Curated Pantry Selection</div>
+                    <p class="team-bio">Reviews small-batch grains, seeds, and oils, ensuring every kitchen product maintains pure organic standard and taste.</p>
+                </div>
+
+                <!-- Sustainability Lead -->
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="assets/sustainability_lead.png" alt="Sustainability Lead portrait" class="team-img">
+                    </div>
+                    <h3 class="team-name">Sustainability Lead</h3>
+                    <div class="team-role">Eco Practices & Sacks</div>
+                    <p class="team-bio">Directs plastic-free packaging efforts, sourcing biodegradable materials and coordinating low-impact logistics.</p>
+                </div>
+
+                <!-- Customer Care Lead -->
+                <div class="team-card">
+                    <div class="team-img-wrapper">
+                        <img src="assets/customer_lead.png" alt="Customer Care Lead portrait" class="team-img">
+                    </div>
+                    <h3 class="team-name">Customer Care</h3>
+                    <div class="team-role">Home Deliveries Support</div>
+                    <p class="team-bio">Ensures smooth subscription coordination, managing order preferences and helping families set up seasonal routines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section class="section journal" id="journal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Fresh Insight</span>
+                <h2 class="section-title">The Field Journal</h2>
+                <p class="section-desc">Read about cooking techniques, seasonal harvest schedules, and transparent agricultural ideas.</p>
+            </div>
+
+            <div class="journal-grid">
+                <!-- Article 1 -->
+                <article class="journal-card">
+                    <div class="journal-img-wrapper">
+                        <img src="assets/journal_nourishment.png" alt="Slowly prepared meal on a linen tablecloth" class="journal-img">
+                    </div>
+                    <div class="journal-body">
+                        <div class="journal-meta">
+                            <span>Food &amp; Life</span>
+                            <span>5 Min Read</span>
+                        </div>
+                        <h3 class="journal-title">The Art of Slow Nourishment</h3>
+                        <p class="journal-desc">Discover how traditional recipes and minimal processing help preserve natural vitamins and ground our daily routines.</p>
+                        <a href="#journal" class="journal-link">
+                            Read Article
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="journal-card">
+                    <div class="journal-img-wrapper">
+                        <img src="assets/journal_soil.png" alt="Sunlight filtering through fresh green organic crops" class="journal-img">
+                    </div>
+                    <div class="journal-body">
+                        <div class="journal-meta">
+                            <span>Sourcing</span>
+                            <span>8 Min Read</span>
+                        </div>
+                        <h3 class="journal-title">Honoring the Soil: Our Sourcing Practices</h3>
+                        <p class="journal-desc">Understanding organic crop rotation, compost enrichment, and how sustainable land maintenance transforms harvest quality.</p>
+                        <a href="#journal" class="journal-link">
+                            Read Article
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="journal-card">
+                    <div class="journal-img-wrapper">
+                        <img src="assets/journal_seasonal.png" alt="A colorful fresh summer salad with heirloom tomatoes" class="journal-img">
+                    </div>
+                    <div class="journal-body">
+                        <div class="journal-meta">
+                            <span>Seasonal Eating</span>
+                            <span>6 Min Read</span>
+                        </div>
+                        <h3 class="journal-title">Seasonal Eating: A Guide to Summer Bounty</h3>
+                        <p class="journal-desc">Explore our curated guide to cooking with summer greens, heirloom tomatoes, and using local herbs for fresh kitchen recipes.</p>
+                        <a href="#journal" class="journal-link">
+                            Read Article
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-tag">Let's Connect</span>
+                    <h2 class="contact-title">Start your organic journey</h2>
+                    <p class="contact-intro">Have questions about our direct farm partnerships, customizable box options, or local delivery routes? Fill out the form or send us a message, and we will get back to you promptly.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="contact-detail-title">Regional Office</h3>
+                                <p class="contact-detail-text">Organic Food Brand Hub<br>Sustainable Fields Lane, Countryside</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="contact-detail-title">Support Hours</h3>
+                                <p class="contact-detail-text">Monday - Friday: 8 AM - 6 PM<br>Saturday: 9 AM - 2 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <form id="contactForm" novalidate>
+                        <div class="form-grid">
+                            <!-- Name -->
+                            <div class="form-group">
+                                <label for="contactName" class="form-label">Full Name</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="contactEmail" class="form-label">Email Address</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="Enter your email" required>
+                            </div>
+
+                            <!-- Order Inquiry -->
+                            <div class="form-group form-full-width">
+                                <label for="contactInquiry" class="form-label">Order Inquiry Reference</label>
+                                <input type="text" id="contactInquiry" class="form-control" placeholder="Enter order ID (optional)">
+                            </div>
+
+                            <!-- Product Interest -->
+                            <div class="form-group form-full-width">
+                                <label for="contactInterest" class="form-label">Product Interest</label>
+                                <select id="contactInterest" class="form-control">
+                                    <option value="produce-boxes">Fresh Produce Boxes</option>
+                                    <option value="pantry-essentials">Pantry Essentials</option>
+                                    <option value="subscriptions">Weekly Subscriptions</option>
+                                    <option value="general-inquiry">General Inquiry</option>
+                                </select>
+                            </div>
+
+                            <!-- Delivery Preference -->
+                            <div class="form-group form-full-width">
+                                <label class="form-label">Delivery Preference</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="delivery-pref" class="radio-input" checked value="morning">
+                                        Morning (8 AM - 12 PM)
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="delivery-pref" class="radio-input" value="afternoon">
+                                        Afternoon (12 PM - 5 PM)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="form-group form-full-width">
+                                <label for="contactMessage" class="form-label">Message Details</label>
+                                <textarea id="contactMessage" class="form-control" placeholder="Tell us how we can help you..." required></textarea>
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="form-full-width">
+                                <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal Popup -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <h2 class="modal-title">Inquiry Received</h2>
+            <p class="modal-text">Thank you for getting in touch. Your message has been sent successfully.</p>
+            <button class="btn btn-primary" id="modalCloseBtn">Continue Browsing</button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <h3>Organic Food Brand</h3>
+                    <p>Clean, soil-to-table foods grown with care and delivered straight to your home. Zero chemicals, zero plastics.</p>
+                    <div class="social-links">
+                        <!-- Instagram -->
+                        <a href="#footer" class="social-link" aria-label="Organic Food Brand Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m8.4 2.25a.75.75 0 0 1 .75.75.75.75 0 0 1-.75.75.75.75 0 0 1-.75-.75.75.75 0 0 1 .75-.75M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                        </a>
+                        <!-- Pinterest -->
+                        <a href="#footer" class="social-link" aria-label="Organic Food Brand Pinterest">
+                            <svg viewBox="0 0 24 24"><path d="M12.2 2C6.6 2 2 6.6 2 12.2c0 4.3 2.7 8 6.5 9.5-.1-.8-.2-2-.1-2.9l.6-2.5c-.2-.4-.3-1-.3-1.6 0-1.5.9-2.6 1.9-2.6.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-5 0-2.6-1.9-4.4-4.5-4.4-3.1 0-4.9 2.3-4.9 4.7 0 .9.4 2 1 2.7l-.3 1.1c-.2.7-.6 1.7-.8 1.9-1.5-.7-2.4-2.8-2.4-4.5 0-3.6 2.6-7 7.7-7 4 0 7.2 2.9 7.2 6.7 0 4-2.5 7.2-6 7.2-1.2 0-2.3-.6-2.7-1.4l-.7 2.8c-.3 1-1 2.3-1.5 3.1 1 .3 2.2.5 3.4.5 5.6 0 10.2-4.6 10.2-10.2C22.4 6.6 17.8 2 12.2 2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="footer-col-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#about">Our Story</a></li>
+                        <li class="footer-link"><a href="#products">Shop the Range</a></li>
+                        <li class="footer-link"><a href="#philosophy">Our Philosophy</a></li>
+                        <li class="footer-link"><a href="#subscriptions">Harvest Subscriptions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources Links -->
+                <div>
+                    <h4 class="footer-col-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#faq">Frequently Asked Questions</a></li>
+                        <li class="footer-link"><a href="#team">Meet the Team</a></li>
+                        <li class="footer-link"><a href="#journal">The Field Journal</a></li>
+                        <li class="footer-link"><a href="#contact">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div class="footer-newsletter">
+                    <h4 class="footer-col-title">Our Harvest Circle</h4>
+                    <p>Subscribe to receive seasonal recipes, clean eating tips, and fields update news.</p>
+                    <form class="newsletter-form" novalidate>
+                        <input type="email" class="newsletter-input" placeholder="Your email address" aria-label="Enter email for newsletter" required>
+                        <button type="submit" class="newsletter-btn">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Organic Food Brand. All rights reserved. Grown with organic integrity.</p>
+                <ul class="footer-legal-links">
+                    <li class="footer-legal-link"><a href="#footer">Privacy Policy</a></li>
+                    <li class="footer-legal-link"><a href="#footer">Terms of Service</a></li>
+                    <li class="footer-legal-link"><a href="#footer">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
